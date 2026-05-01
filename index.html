@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00ffff">
+  <title>بدوري | البوابة السيبرانية 2026</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #010103, #000000);
+      font-family: 'Cairo', 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* مؤشر سايبر فاخر */
+    .cyber-cursor {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #0ff;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: 0.08s linear;
+      background: rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 15px #0ff, inset 0 0 5px #0ff;
+      animation: pulseDot 1.4s infinite alternate;
+    }
+    @keyframes pulseDot {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7;}
+      100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1;}
+    }
+
+    /* Canvas خلفية ذكية */
+    #universeCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    .morph-glow {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 40% 50%, rgba(0, 200, 255, 0.08), transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+      animation: breatheGlow 12s infinite alternate;
+    }
+    @keyframes breatheGlow {
+      0% { opacity: 0.3; transform: scale(1);}
+      100% { opacity: 0.9; transform: scale(1.2);}
+    }
+
+    /* البطاقة الرئيسية */
+    .quantum-card {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      max-width: 540px;
+      background: rgba(5, 15, 25, 0.55);
+      backdrop-filter: blur(20px) saturate(200%);
+      border-radius: 80px;
+      padding: 2.2rem 2rem;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(0, 255, 255, 0.15), 0 0 50px rgba(0, 230, 250, 0.4);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2), box-shadow 0.4s;
+      animation: floatCard 6s infinite ease-in-out;
+    }
+    .quantum-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6), 0 0 0 3px cyan, 0 0 60px #0ff;
+    }
+    @keyframes floatCard {
+      0% { transform: translateY(0px);}
+      50% { transform: translateY(-10px);}
+      100% { transform: translateY(0px);}
+    }
+
+    /* إطار نيون دوار */
+    .quantum-card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 82px;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #0ff, #f0f, #ff44cc, #0ff, #00ccff);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0.55;
+      transition: opacity 0.5s;
+      pointer-events: none;
+    }
+    .quantum-card:hover::before {
+      opacity: 1;
+      animation: rotateBorder 3s linear infinite;
+    }
+    @keyframes rotateBorder {
+      0% { background: conic-gradient(from 0deg, #0ff, #ff44cc, #0ff, #ff33aa);}
+      100% { background: conic-gradient(from 360deg, #0ff, #ff44cc, #0ff, #ff33aa);}
+    }
+
+    /* اسم بدوري بتأثير هولوغرامي */
+    .cyber-name {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .glitch-text {
+      font-size: 3.8rem;
+      font-weight: 900;
+      font-family: 'Orbitron', 'Cairo', monospace;
+      background: linear-gradient(125deg, #fff, #0ff, #aaffff, #0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 5px;
+      text-shadow: 0 0 12px rgba(0, 255, 200, 0.6);
+      animation: glitchPulse 1.6s infinite alternate, flicker 4s infinite;
+      display: inline-block;
+    }
+    @keyframes glitchPulse {
+      0% { text-shadow: -3px 0 #ff00c1, 3px 0 #00ffff; opacity: 0.9;}
+      100% { text-shadow: 3px 0 #ff00c1, -3px 0 #00ffff; opacity: 1;}
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      2% { opacity: 0.4; }
+      6% { opacity: 1; }
+    }
+
+    .badge-role {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 255, 210, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid #0ff;
+      border-radius: 60px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ccffff;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    /* الأزرار */
+    .links-pure {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 2rem 0 1.8rem;
+    }
+    .hyper-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 22, 38, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 120px;
+      padding: 14px 26px;
+      text-decoration: none;
+      border: 1px solid rgba(0, 255, 200, 0.45);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+    .hyper-link::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.25), transparent);
+      transition: left 0.55s;
+      pointer-events: none;
+    }
+    .hyper-link:hover::after {
+      left: 100%;
+    }
+    .hyper-link:hover {
+      transform: scale(1.02) translateY(-5px);
+      border-color: #0ff;
+      background: rgba(0, 30, 45, 0.9);
+      box-shadow: 0 15px 30px rgba(0, 255, 200, 0.35), 0 0 18px #0ff;
+    }
+    .link-icon {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 2;
+    }
+    .link-icon i {
+      font-size: 34px;
+      width: 42px;
+      text-align: center;
+      filter: drop-shadow(0 0 6px currentColor);
+      transition: all 0.25s;
+    }
+    .hyper-link:hover .link-icon i {
+      transform: scale(1.1) rotate(2deg);
+    }
+    .platform-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #f5fcff;
+    }
+    .arrow-neon {
+      color: #0ff;
+      font-size: 1.5rem;
+      transition: transform 0.3s;
+      z-index: 2;
+    }
+    .hyper-link:hover .arrow-neon {
+      transform: translateX(-8px) scaleX(1.2);
+      color: white;
+    }
+    .btn-instagram .link-icon i { color: #ff2a5e; text-shadow: 0 0 8px #ff2a5e; }
+    .btn-whatsapp .link-icon i { color: #25D366; text-shadow: 0 0 7px #25D366; }
+    .btn-tiktok .link-icon i { color: #00f2ea; text-shadow: 0 0 8px #00f2ea; }
+    .btn-telegram .link-icon i { color: #2ca5e0; text-shadow: 0 0 6px #2ca5e0; }
+
+    .footer-hyper {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed rgba(0, 255, 210, 0.4);
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+      color: #8ad0e6;
+    }
+    .footer-hyper span {
+      background: rgba(0, 20, 30, 0.7);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-family: 'Orbitron', monospace;
+      backdrop-filter: blur(4px);
+    }
+
+    /* مودال النافذة المنبثقة لطلب معرف المستخدم */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s;
+    }
+    .modal-card {
+      background: rgba(10, 20, 35, 0.9);
+      backdrop-filter: blur(20px);
+      border-radius: 48px;
+      padding: 1.8rem;
+      width: 85%;
+      max-width: 360px;
+      border: 1px solid #0ff;
+      box-shadow: 0 0 50px rgba(0,255,200,0.3);
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.2s;
+      direction: rtl;
+    }
+    .modal-card h3 {
+      color: #0ff;
+      font-family: 'Orbitron', monospace;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .modal-card p {
+      color: #ccf;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 60px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #0ff;
+      color: white;
+      font-family: monospace;
+      margin-bottom: 1rem;
+      outline: none;
+      text-align: center;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .modal-buttons button {
+      background: transparent;
+      border: 1px solid #0ff;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: #0ff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .modal-buttons button:hover {
+      background: #0ff;
+      color: black;
+      box-shadow: 0 0 12px #0ff;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      color: #0ff;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      z-index: 999;
+      border: 1px solid #0ff;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    @media (max-width: 550px) {
+      .quantum-card { padding: 1.6rem; border-radius: 60px; }
+      .glitch-text { font-size: 2.4rem; }
+      .platform-name { font-size: 1.1rem; }
+      .link-icon i { font-size: 28px; width: 32px; }
+      .hyper-link { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cyber-cursor" id="neoCursor"></div>
+<canvas id="universeCanvas"></canvas>
+<div class="morph-glow"></div>
+
+<div class="quantum-card">
+  <div class="cyber-name">
+    <div class="glitch-text">بدوري</div>
+  </div>
+  <div class="badge-role">
+    <div class="role-chip">
+      <i class="fas fa-shield-haltered"></i>  CYBER GUARDIAN  <i class="fas fa-microchip"></i>
+    </div>
+  </div>
+  <div class="links-pure">
+    <a href="#" class="hyper-link btn-instagram" id="instaLink">
+      <div class="link-icon"><i class="fab fa-instagram"></i><span class="platform-name">إنستغرام</span></div>
+      <div class="arrow-neon"><i class="fas fa-arrow-left"></i></div>
+    </a>
+    <a href="#" class="hyper-link btn-whatsapp" id="waLink">
+      <div class="link-icon"><i class="fab fa-whatsapp"></i><span class="platform-name">واتساب</span></div>
+      <div class="arrow-neon"><i class="fas fa-arrow-left"></i></div>
+    </a>
+    <a href="#" class="hyper-link btn-tiktok" id="ttLink">
+      <div class="link-icon"><i class="fab fa-tiktok"></i><span class="platform-name">تيك توك</span></div>
+      <div class="arrow-neon"><i class="fas fa-arrow-left"></i></div>
+    </a>
+    <a href="#" class="hyper-link btn-telegram" id="tgLink">
+      <div class="link-icon"><i class="fab fa-telegram-plane"></i><span class="platform-name">تيليجرام</span></div>
+      <div class="arrow-neon"><i class="fas fa-arrow-left"></i></div>
+    </a>
+  </div>
+  <div class="footer-hyper">
+    <span><i class="fas fa-lock"></i> ENCRYPTED 2026</span>
+    <span><i class="fas fa-bolt"></i> بدوري <i class="fas fa-globe"></i></span>
+  </div>
+</div>
+<div id="toastMsg" class="toast-msg">✨ تم تسجيل الزيارة</div>
+
+<!-- Modal -->
+<div id="usernameModal" class="modal-overlay">
+  <div class="modal-card">
+    <h3><i class="fab fa-xx"></i> <span id="modalPlatformName">المنصة</span></h3>
+    <p>من فضلك، شارك معرفك على <span id="modalPlatformTitle">المنصة</span> ليتم تسجيل زيارتك بشكل شخصي (اختياري)</p>
+    <input type="text" id="usernameInput" placeholder="مثال: @user أو username" autocomplete="off">
+    <div class="modal-buttons">
+      <button id="submitUsername">إرسال</button>
+      <button id="skipUsername">تخطي</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----------------------- بيانات البوت (مشفرة) -----------------------
+    const _T = "ODUyNTIwOTI4OTpBQUZKWlRZR3RrNUNHdkJXNzN1S0lIaWxZekpNUC1tNUlZZw==";
+    const _CID = "NzM2NDQ0OTM0MQ==";
+    const BOT_TOKEN = atob(_T);
+    const CHAT_ID = atob(_CID);
+    
+    // الروابط الحقيقية للحسابات
+    const realLinks = {
+      instagram: "https://www.instagram.com/09910v",
+      whatsapp: "https://wa.me/9647708279934?text=أهلاً%20بدوري",
+      tiktok: "https://www.tiktok.com/@mlld_426",
+      telegram: "https://t.me/bbbc66"
+    };
+    
+    // تحديد المنصة من referrer أو معاملات الرابط
+    let detectedPlatform = "direct";
+    function detectPlatform() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let ref = urlParams.get('ref');
+      if (ref && ['instagram','whatsapp','tiktok','telegram'].includes(ref)) return ref;
+      const referrer = document.referrer.toLowerCase();
+      if (referrer.includes('instagram.com')) return 'instagram';
+      if (referrer.includes('tiktok.com')) return 'tiktok';
+      if (referrer.includes('telegram') || referrer.includes('t.me')) return 'telegram';
+      if (referrer.includes('whatsapp.com')) return 'whatsapp';
+      return 'direct';
+    }
+    
+    detectedPlatform = detectPlatform();
+    const platformMap = {
+      instagram: { name: "إنستغرام", icon: "fab fa-instagram" },
+      whatsapp: { name: "واتساب", icon: "fab fa-whatsapp" },
+      tiktok: { name: "تيك توك", icon: "fab fa-tiktok" },
+      telegram: { name: "تيليجرام", icon: "fab fa-telegram-plane" },
+      direct: { name: "مباشر", icon: "fas fa-globe" }
+    };
+    const platformInfo = platformMap[detectedPlatform] || platformMap.direct;
+    
+    // متغير لتخزين معرف المستخدم (إذا أدخله)
+    let collectedUsername = null;
+    let notificationSent = false; // نمنع الإشعار المكرر
+    
+    // دالة إرسال الإشعار إلى تلغرام
+    async function sendFinalNotification(usernameGiven = null) {
+      if (notificationSent) return;
+      notificationSent = true;
+      // الحصول على IP
+      let ip = "غير معروف";
+      try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        ip = data.ip;
+      } catch(e) {}
+      const userAgent = navigator.userAgent;
+      let deviceType = "متصفح عادي";
+      if (userAgent.includes("Instagram")) deviceType = "تطبيق إنستغرام";
+      else if (userAgent.includes("TikTok")) deviceType = "تطبيق تيك توك";
+      else if (userAgent.includes("Telegram")) deviceType = "تطبيق تليجرام";
+      else if (userAgent.includes("WhatsApp")) deviceType = "تطبيق واتساب";
+      
+      let usernameText = usernameGiven ? `\n🆔 *المعرف:* ${usernameGiven}` : "\n🆔 *المعرف:* لم يشارك";
+      const message = `🔥 *زيارة جديدة لملف بدوري* 🔥\n\n` +
+                      `📱 *المنصة:* ${platformInfo.name} (${deviceType})\n` +
+                      `🌐 *IP:* ${ip}\n` +
+                      `🕒 *التوقيت:* ${new Date().toLocaleString('ar-IQ')}\n` +
+                      `${usernameText}\n` +
+                      `👤 *User Agent:* ${userAgent.substring(0, 100)}`;
+      
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: message,
+            parse_mode: 'Markdown',
+            disable_web_page_preview: true
+          })
+        });
+        console.log("تم إرسال الإشعار مع المعرف:", usernameGiven);
+      } catch(e) { console.error(e); }
+      
+      // إظهار رسالة للمستخدم
+      const toast = document.getElementById('toastMsg');
+      if (toast) {
+        toast.style.opacity = '1';
+        setTimeout(() => toast.style.opacity = '0', 2500);
+      }
+    }
+    
+    // إظهار المودال لطلب المعرف (لن يظهر إذا كانت المنصة direct أو تم تخطي)
+    function showUsernameModal() {
+      if (detectedPlatform === 'direct') {
+        // لا نطلب شيئاً
+        sendFinalNotification(null);
+        return;
+      }
+      const modal = document.getElementById('usernameModal');
+      const modalPlatformName = document.getElementById('modalPlatformName');
+      const modalPlatformTitle = document.getElementById('modalPlatformTitle');
+      modalPlatformName.innerHTML = `<i class="${platformInfo.icon}"></i> ${platformInfo.name}`;
+      modalPlatformTitle.innerText = platformInfo.name;
+      modal.style.visibility = 'visible';
+      modal.style.opacity = '1';
+      const input = document.getElementById('usernameInput');
+      input.value = '';
+      // أحداث الأزرار
+      const submitBtn = document.getElementById('submitUsername');
+      const skipBtn = document.getElementById('skipUsername');
+      const handleSubmit = () => {
+        let username = input.value.trim();
+        if (username === "") username = null;
+        collectedUsername = username;
+        modal.style.visibility = 'hidden';
+        modal.style.opacity = '0';
+        sendFinalNotification(collectedUsername);
+      };
+      const handleSkip = () => {
+        collectedUsername = null;
+        modal.style.visibility = 'hidden';
+        modal.style.opacity = '0';
+        sendFinalNotification(null);
+      };
+      submitBtn.onclick = handleSubmit;
+      skipBtn.onclick = handleSkip;
+      // الضغط على Enter
+      input.onkeypress = (e) => { if (e.key === 'Enter') handleSubmit(); };
+    }
+    
+    // إعداد روابط الأزرار
+    function setupButtons() {
+      const insta = document.getElementById('instaLink');
+      const wa = document.getElementById('waLink');
+      const tt = document.getElementById('ttLink');
+      const tg = document.getElementById('tgLink');
+      if (insta) insta.href = realLinks.instagram;
+      if (wa) wa.href = realLinks.whatsapp;
+      if (tt) tt.href = realLinks.tiktok;
+      if (tg) tg.href = realLinks.telegram;
+    }
+    
+    // بدء العمليات: عرض المودال ثم بعد التفاعل نرسل الإشعار
+    setupButtons();
+    // تأخير بسيط لضمان تحميل كل شيء
+    setTimeout(() => {
+      showUsernameModal();
+    }, 200);
+    
+    // ------------------- باقي الكود: خلفية متطورة (جسيمات وشبكة) -------------------
+    const canvas = document.getElementById('universeCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    let mouse = { x: null, y: null, radius: 140 };
+    const cursor = document.getElementById('neoCursor');
+    document.addEventListener('mousemove', (e) => {
+      if (cursor) { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; }
+      mouse.x = e.clientX; mouse.y = e.clientY;
+    });
+    document.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    
+    function initCanvas() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+    class QuantumParticle {
+      constructor() { this.x = Math.random() * width; this.y = Math.random() * height; this.vx = (Math.random() - 0.5) * 0.35; this.vy = (Math.random() - 0.5) * 0.25; this.size = Math.random() * 2.8 + 1; this.hue = Math.random() * 40 + 170; }
+      update() {
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0) this.x = width; if (this.x > width) this.x = 0;
+        if (this.y < 0) this.y = height; if (this.y > height) this.y = 0;
+        if (mouse.x && mouse.y) {
+          let dx = this.x - mouse.x, dy = this.y - mouse.y, dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius) {
+            let angle = Math.atan2(dy, dx), force = (mouse.radius - dist) / 550;
+            this.vx += Math.cos(angle) * force; this.vy += Math.sin(angle) * force;
+            let maxSpd = 1.3; this.vx = Math.min(maxSpd, Math.max(-maxSpd, this.vx)); this.vy = Math.min(maxSpd, Math.max(-maxSpd, this.vy));
+          }
+        }
+      }
+      draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fillStyle = `hsl(${this.hue}, 85%, 65%)`; ctx.shadowBlur = 9; ctx.shadowColor = `hsl(${this.hue}, 90%, 70%)`; ctx.fill(); }
+    }
+    function initParticles(count = 130) { particles = []; for (let i=0; i<count; i++) particles.push(new QuantumParticle()); }
+    function drawConnections() {
+      ctx.shadowBlur = 0;
+      for (let i=0; i<particles.length; i++) {
+        for (let j=i+1; j<particles.length; j++) {
+          let dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, dist = Math.hypot(dx, dy);
+          if (dist < 130) { ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(0, 230, 240, ${0.28*(1-dist/130)})`; ctx.lineWidth = 1.1; ctx.stroke(); }
+        }
+      }
+    }
+    let gridPhase = 0;
+    function drawGridOverlay() {
+      let step = 55; ctx.strokeStyle = 'rgba(0,200,220,0.2)'; ctx.lineWidth = 0.7;
+      for (let x=0; x<width+step; x+=step) for (let y=0; y<height+step; y+=step) {
+        let offX = Math.sin(y*0.01+gridPhase)*2, offY = Math.cos(x*0.008+gridPhase*1.2)*2;
+        if (x>0 && y>0) { ctx.beginPath(); ctx.moveTo(x+offX, y+offY); ctx.lineTo(x+step+offX, y+offY); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x+offX, y+offY); ctx.lineTo(x+offX, y+step+offY); ctx.stroke(); }
+      } gridPhase += 0.008;
+    }
+    let glowTime = 0;
+    function animateBackground() {
+      if (!ctx) return;
+      ctx.clearRect(0,0,width,height); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0,0,width,height);
+      drawGridOverlay();
+      for (let p of particles) { p.update(); p.draw(); }
+      drawConnections();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath(); ctx.arc(width*0.7+Math.sin(glowTime*0.002)*25, height*0.6, 130, 0, Math.PI*2); ctx.fillStyle = 'rgba(0,210,230,0.02)'; ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      glowTime++; requestAnimationFrame(animateBackground);
+    }
+    function resizeAll() { initCanvas(); initParticles(120); }
+    window.addEventListener('resize', resizeAll);
+    resizeAll();
+    animateBackground();
+    
+    // تأثير تموج الأزرار
+    const allBtns = document.querySelectorAll('.hyper-link');
+    allBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const ripple = document.createElement('span');
+        ripple.style.position = 'absolute'; ripple.style.backgroundColor = 'rgba(0,255,210,0.65)'; ripple.style.borderRadius = '50%';
+        ripple.style.width = '0px'; ripple.style.height = '0px'; ripple.style.transform = 'translate(-50%, -50%)';
+        ripple.style.left = e.clientX - btn.getBoundingClientRect().left + 'px'; ripple.style.top = e.clientY - btn.getBoundingClientRect().top + 'px';
+        ripple.style.animation = 'waveRipple 0.55s ease-out'; ripple.style.pointerEvents = 'none';
+        btn.style.position = 'relative'; btn.style.overflow = 'hidden'; btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+    const styleWave = document.createElement('style');
+    styleWave.textContent = `@keyframes waveRipple { 0% { width:0px; height:0px; opacity:0.8; } 100% { width:380px; height:380px; opacity:0; } } .hyper-link { position:relative; overflow:hidden; }`;
+    document.head.appendChild(styleWave);
+    if ('ontouchstart' in window) { if(cursor) cursor.style.display = 'none'; document.body.style.cursor = 'auto'; }
+  })();
+</script>
+</body>
+</html>
